@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Role;
+use App\Models\Level;
 use App\Models\User;
 use Illuminate\Http\Request;
 use RealRashid\SweetAlert\Facades\Alert;
@@ -17,7 +17,7 @@ class UserController extends Controller
     public function index()
     {
         $tittle = "Data User";
-        $users = User::with('role')->get(); //select * from users
+        $users = User::with('level')->get(); //select * from users
         return view('user.index', compact('tittle', 'users'));
     }
 
@@ -27,8 +27,8 @@ class UserController extends Controller
     public function create()
     {
         $tittle = "Create New User";
-        $roles = Role::all();
-        return view('user.create', compact('tittle', 'roles'));
+        $levels = Level::all();
+        return view('user.create', compact('tittle', 'levels'));
     }
 
     /**
@@ -46,7 +46,7 @@ class UserController extends Controller
             'name' => $request->name,
             'email' => $request->email,
             'password' => $request->password,
-            'role_id' => $request->role_id,
+            'level_id' => $request->level_id,
         ]);
 
         Alert::success('Success', 'User created successfully');
@@ -67,9 +67,9 @@ class UserController extends Controller
     public function edit(string $id)
     {
         $tittle = 'Edit User';
-        $roles = Role::all();
+        $levels = Level::all();
         $user = User::find($id); //select * from users where id='$id'
-        return view('user.edit', compact('tittle', 'user', 'roles'));
+        return view('user.edit', compact('tittle', 'user', 'levels'));
     }
 
     /**

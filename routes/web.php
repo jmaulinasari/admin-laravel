@@ -1,9 +1,12 @@
 <?php
 
 
-use App\Http\Controllers\PerhitunganController;
-use App\Http\Controllers\RoleController;
+use App\Http\Controllers\AttendanceController;
+use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\LevelController;
+use App\Http\Controllers\LoginController;
 use App\Http\Controllers\UserController;
+use App\Models\Level;
 use Illuminate\Support\Facades\Route;
 
 
@@ -14,42 +17,42 @@ use Illuminate\Support\Facades\Route;
 Route::get('navbar', function () {
     return view('inc.navbar');
 });
-//Tampilan form perhitungan
-Route::get('perhitungan', function () {
-    return view('perhitungan.index');
-})->name('perhitungan.index');
-//Aksi perhitungannya
-Route::post('perhitungan ', [PerhitunganController::class, 'store'])->name('perhitungan.store');
+// //Tampilan form perhitungan
+// Route::get('perhitungan', function () {
+//     return view('perhitungan.index');
+// })->name('perhitungan.index');
+// //Aksi perhitungannya
+// Route::post('perhitungan ', [PerhitunganController::class, 'store'])->name('perhitungan.store');
 
-//Tampilan Luas Permukaan Kubus
-Route::get(
-    'luaspermukaankubus',
-    [PerhitunganController::class, 'indexLPkubus']
-)->name('luaspermukaankubus.index');
-//Aksi perhitungan LP kubus
-Route::post('luaspermukaankubus', [PerhitunganController::class, 'storeLPkubus'])->name('luaspermukaankubus.store');
+// //Tampilan Luas Permukaan Kubus
+// Route::get(
+//     'luaspermukaankubus',
+//     [PerhitunganController::class, 'indexLPkubus']
+// )->name('luaspermukaankubus.index');
+// //Aksi perhitungan LP kubus
+// Route::post('luaspermukaankubus', [PerhitunganController::class, 'storeLPkubus'])->name('luaspermukaankubus.store');
 
-//Tampilan Volume Kubus
-Route::get(
-    'volumekubus',
-    [PerhitunganController::class, 'indexVkubus']
-)->name('volumekubus.index');
-//Aksi perhitungan V kubus
-Route::post('volumekubus', [PerhitunganController::class, 'storeVkubus'])->name('volumekubus.store');
+// //Tampilan Volume Kubus
+// Route::get(
+//     'volumekubus',
+//     [PerhitunganController::class, 'indexVkubus']
+// )->name('volumekubus.index');
+// //Aksi perhitungan V kubus
+// Route::post('volumekubus', [PerhitunganController::class, 'storeVkubus'])->name('volumekubus.store');
 
 
-//Tampilan Luas Permukaan Tabung
-Route::get(
-    'luaspermukaantabung',
-    [PerhitunganController::class, 'indexLPtabung']
-)->name('luaspermukaantabung.index');
-//Aksi perhitungan LP tabung
-Route::post('luaspermukaantabung', [PerhitunganController::class, 'storeLPtabung'])->name('luaspermukaantabung.store');
+// //Tampilan Luas Permukaan Tabung
+// Route::get(
+//     'luaspermukaantabung',
+//     [PerhitunganController::class, 'indexLPtabung']
+// )->name('luaspermukaantabung.index');
+// //Aksi perhitungan LP tabung
+// Route::post('luaspermukaantabung', [PerhitunganController::class, 'storeLPtabung'])->name('luaspermukaantabung.store');
 
-//Tampilan Volume Tabung
-Route::get('volumetabung',[PerhitunganController::class, 'indexVtabung'])->name('volumetabung.index');
-//Aksi perhitungan V tabung
-Route::post('volumetabung', [PerhitunganController::class, 'storeVtabung'])->name('volumetabung.store');
+// //Tampilan Volume Tabung
+// Route::get('volumetabung',[PerhitunganController::class, 'indexVtabung'])->name('volumetabung.index');
+// //Aksi perhitungan V tabung
+// Route::post('volumetabung', [PerhitunganController::class, 'storeVtabung'])->name('volumetabung.store');
 
 
 // Route::get('volumelimas', [VolumeLimasController::class,'index'])->name('volumelimas.index');
@@ -64,15 +67,15 @@ Route::post('volumetabung', [PerhitunganController::class, 'storeVtabung'])->nam
 
 // Route::delete('volumelimas/delete/{id}', [VolumeLimasController::class,'destroy'])->name('volumelimas.destroy');
 
-Route::resource('volumelimas', App\Http\Controllers\VolumeLimasController::class);
+// Route::resource('volumelimas', App\Http\Controllers\VolumeLimasController::class);
 
-Route::resource('pesertapelatihan', App\Http\Controllers\PesertaPelatihanController::class);
+// Route::resource('pesertapelatihan', App\Http\Controllers\PesertaPelatihanController::class);
 
-Route::get('belajar-laravel', [\App\Http\Controllers\BelajarController::class, 'index']);
-Route::get('siswa', [\App\Http\Controllers\BelajarController::class, 'getSiswa']);
+// Route::get('belajar-laravel', [\App\Http\Controllers\BelajarController::class, 'index']);
+// Route::get('siswa', [\App\Http\Controllers\BelajarController::class, 'getSiswa']);
 
-Route::get('create', [\App\Http\Controllers\BelajarController::class, 'create'])->name('siswa.create');
-Route::post('store', [\App\Http\Controllers\BelajarController::class, 'store'])->name('siswa.store');
+// Route::get('create', [\App\Http\Controllers\BelajarController::class, 'create'])->name('siswa.create');
+// Route::post('store', [\App\Http\Controllers\BelajarController::class, 'store'])->name('siswa.store');
 
 Route::get('/', [\App\Http\Controllers\LoginController::class, 'index']);
 Route::post('action-login', [\App\Http\Controllers\LoginController::class, 'actionLogin'])->name('action-login');
@@ -80,9 +83,22 @@ Route::post('logout', [\App\Http\Controllers\LoginController::class, 'logout'])-
 
 
 Route::resource('user', UserController::class);
-Route::resource('role', RoleController::class);
-Route::resource('student', \App\Http\Controllers\StudentController::class);
+Route::resource('level', LevelController::class);
+// Route::resource('student', \App\Http\Controllers\StudentController::class);
 
-Route::resource('attendance', \App\Http\Controllers\AttendanceController::class);
+// Route::resource('attendance', AttendanceController::class);
 
 Route::get('dashboard', [\App\Http\Controllers\DashboardController::class, 'index']);
+
+Route::get('auth/google', [LoginController::class, 'redirect'])->name('google-auth');
+Route::get('auth/google/callback-url', [LoginController::class, 'callbackGoogle']);
+
+// Laundry Routes
+Route::resource('customers', \App\Http\Controllers\CustomerController::class);
+Route::resource('services', \App\Http\Controllers\ServiceController::class);
+Route::get('transactions', [\App\Http\Controllers\TransactionController::class, 'index'])->name('transactions.index');
+Route::get('transactions/create', [\App\Http\Controllers\TransactionController::class, 'create'])->name('transactions.create');
+Route::post('transactions', [\App\Http\Controllers\TransactionController::class, 'store'])->name('transactions.store');
+Route::patch('transactions/{id}/status', [\App\Http\Controllers\TransactionController::class, 'updateStatus'])->name('transactions.updateStatus');
+Route::get('reports', [\App\Http\Controllers\ReportController::class, 'index'])->name('reports.index');
+Route::get('dashboard', [DashboardController::class, 'index'])->name('dashboard.index');
